@@ -68,19 +68,19 @@ jobs:
           mkdir -p out
 
           # 1. "bounty" in the title — the loop's main source (noisy; shallow pass only)
-          gh search issues --search "bounty in:title created:>${SINCE}" \
+          gh search issues "bounty in:title created:>${SINCE}" \
             --limit 100 --json number,title,url,repository,createdAt,body,labels,state \
-            > out/title-search.json || echo "[]" > out/title-search.json
+            > out/title-search.json
 
           # 2. Algora bounties (commenter + label)
-          gh search issues --search "commenter:algora-pbc created:>${SINCE}" \
+          gh search issues "commenter:algora-pbc created:>${SINCE}" \
             --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
-            > out/algora.json || echo "[]" > out/algora.json
+            > out/algora.json
 
           # 3. Opire bounties (label)
-          gh search issues --search "label:opire created:>${SINCE}" \
+          gh search issues "label:opire created:>${SINCE}" \
             --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
-            > out/opire.json || echo "[]" > out/opire.json
+            > out/opire.json
 
           echo "raw counts:"
           for f in out/title-search.json out/algora.json out/opire.json; do
