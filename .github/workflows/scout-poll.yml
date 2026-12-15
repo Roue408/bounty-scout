@@ -1,0 +1,157 @@
+# GitHub Actions Scout — free polling complement for the autonomous bounty loop
+#
+# WHAT THIS IS
+# A scheduled workflow that does the SCOUT POLL ONLY: every 15 minutes it searches
+# GitHub for new bounty issues, applies a SHALLOW pass over the four gates, and writes
+# the candidates to a workflow artifact (JSON + markdown). It never clones repos, never
+# builds anything, never posts, comments, claims, or creates anything anywhere.
+# It is READ-ONLY by design (permissions: contents: read).
+#
+# WHY IT ONLY MAKES SENSE ON A PUBLIC REPO
+# GitHub Free gives $12 of included Actions compute/month = 2,000 Linux 2-core minutes
+# (6,000 slim 1-core minutes). A 15-minute loop is 2,880 runs/month — at 1 billed
+# minute/run that is already 2,880 minutes, and at a realistic 2-3 min/run it is
+# 5,760-8,640 minutes: 3-4x the allowance. A PRIVATE repo therefore CANNOT run this
+# loop every 15 minutes for $0. Standard runners in PUBLIC repos are free/unlimited
+# and do not draw from the $12 — that is the only way this is $0.
+#
+# WHAT IT CANNOT DO (honest limits)
+# - No state between runs (only 10 GB cache + 500 MB artifacts). Repos must be
+#   re-cloned every run; Ollama/n8n cannot stay resident; the loop's seen-list and
+#   BUILD.lock live on the loop machine, not here.
+# - No deep triage: ACTIVE MAINTAINER and WITHIN REACH are marked UNKNOWN here.
+#   Only the real Scout (which reads the code) can judge those.
+# - Cold start every run; scheduled runs can be delayed 10-30 min at peak.
+# - Scheduled workflows auto-disable after 60 days of repo inactivity.
+# - Workflow code itself is public (it is a public repo) — keep secrets out of it.
+#   This workflow uses only the default GITHUB_TOKEN for public searches.
+#
+# WHY IT EXISTS AT ALL
+# The loop already runs on the loop machine for $0 — this workflow is OUTAGE BACKUP
+# ONLY: if the loop machine (or the Oracle box) is down, the poll still happens and
+# the candidates are still captured as artifacts. It is NOT the host, and it does not
+# replace the loop.
+#
+# To run it on demand: use the workflow_dispatch trigger (already included).
+# Kill switch: set the SCOUT_KILL repository variable to 1.
+
+name: scout-poll
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes
+  workflow_dispatch: {}      # manual run for testing
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scout-poll
+  cancel-in-progress: true
+
+jobs:
+  scout:
+    # Kill switch: set repo variable SCOUT_KILL=1 to halt the whole job.
+    if: vars.SCOUT_KILL != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out repo (for seen-urls.json dedupe list)
+        uses: actions/checkout@v4
+
+      - name: Search for new bounty issues (last 5 days)
+        run: |
+          set -euo pipefail
+          SINCE=$(date -u -d "5 days ago" +%Y-%m-%d)
+          mkdir -p out
+
+          # 1. "bounty" in the title — the loop's main source (noisy; shallow pass only)
+          gh search issues --search "bounty in:title created:>${SINCE}" \
+            --limit 100 --json number,title,url,repository,createdAt,body,labels,state \
+            > out/title-search.json || echo "[]" > out/title-search.json
+
+          # 2. Algora bounties (commenter + label)
+          gh search issues --search "commenter:algora-pbc created:>${SINCE}" \
+            --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
+            > out/algora.json || echo "[]" > out/algora.json
+
+          # 3. Opire bounties (label)
+          gh search issues --search "label:opire created:>${SINCE}" \
+            --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
+            > out/opire.json || echo "[]" > out/opire.json
+
+          echo "raw counts:"
+          for f in out/title-search.json out/algora.json out/opire.json; do
+            echo "  $f: $(jq 'length' "$f")"
+          done
+
+      - name: Shallow four-gate pass (FRESH + VERIFIED PAYOUT signals only)
+        run: |
+          set -euo pipefail
+          # Merges the three searches, de-dupes by URL, and scores what can be scored
+          # WITHOUT reading code:
+          #   FRESH: PASS by construction (created within the last 5 days).
+          #   VERIFIED PAYOUT: PASS only if the title/body names BOTH a dollar amount
+          #     ($NNN) AND a payout mechanism (algora / opire / bountyhub / sponsor /
+          #     escrow). Anything else is FAIL. This is a signal, not a verdict.
+          #   ACTIVE MAINTAINER: UNKNOWN (needs repo history — the real Scout checks it).
+          #   WITHIN REACH: UNKNOWN (needs code reading — the real Scout checks it).
+          # Farmed/spam patterns (bounty-plaza, bounty-bot spam, MisakaNet, AUREN-style
+          # hunter-stated tiers with no mechanism) are flagged SKIP, not PASS.
+          jq -s '
+            add | unique_by(.url) | map(select(.state == "OPEN")) | map(
+              . as $i
+              | (
+                  (($i.title + " " + ($i.body // "")) | test("\\$[0-9]")) as $has_amount
+                  | (($i.title + " " + ($i.body // "")) | test("(?i)algora|opire|bountyhub|bountyos|escrow|sponsor")) as $has_mechanism
+                  | (($i.repository.nameWithOwner // "") | test("(?i)bounty-plaza|misaka|bounty-watch|bountyscout")) as $farmed
+                  | {
+                      repo: ($i.repository.nameWithOwner // "?"),
+                      number: $i.number,
+                      title: $i.title,
+                      url: $i.url,
+                      createdAt: $i.createdAt,
+                      gates: {
+                        FRESH: "PASS",
+                        VERIFIED_PAYOUT: (if $has_amount and $has_mechanism then "PASS (signal)" else "FAIL (signal)" end),
+                        ACTIVE_MAINTAINER: "UNKNOWN — needs real Scout",
+                        WITHIN_REACH: "UNKNOWN — needs real Scout"
+                      },
+                      verdict: (if $farmed then "SKIP — farmed/spam pattern"
+                                elif ($has_amount and $has_mechanism) then "CANDIDATE — needs real Scout triage"
+                                else "TRIAGE-FAIL (signal) — VERIFIED PAYOUT" end)
+                    }
+                )
+            )' out/title-search.json out/algora.json out/opire.json \
+            > out/triage-candidates.json
+
+          jq -r '
+            "## Scout poll — \(now | strftime("%Y-%m-%d %H:%M UTC"))",
+            "",
+            "Candidates (amount + mechanism signals): \(map(select(.verdict | startswith("CANDIDATE"))) | length)",
+            "Skipped (farmed/spam): \(map(select(.verdict | startswith("SKIP"))) | length)",
+            "Failed payout signal: \(map(select(.verdict | startswith("TRIAGE-FAIL"))) | length)",
+            "",
+            (map(select(.verdict | startswith("CANDIDATE")))[] | "- [\(.repo)#\(.number)](\(.url)) — \(.title)")
+          ' out/triage-candidates.json > out/summary.md
+          cat out/summary.md
+
+      - name: Drop already-seen candidates (seen-urls.json, committed in repo)
+        run: |
+          set -euo pipefail
+          if [ -f seen-urls.json ]; then
+            jq --slurpfile seen seen-urls.json \
+              'map(select(.url as $u | ($seen[0] | index($u)) == null))' \
+              out/triage-candidates.json > out/triage-new.json
+            mv out/triage-new.json out/triage-candidates.json
+          fi
+          echo "new candidates after dedupe: $(jq 'length' out/triage-candidates.json)"
+
+      - name: Upload candidates as artifact (7-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: scout-poll-${{ github.run_id }}
+          path: out/
+          retention-days: 7
