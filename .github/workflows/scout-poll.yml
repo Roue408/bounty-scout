@@ -73,12 +73,12 @@ jobs:
             > out/title-search.json
 
           # 2. Algora bounties (commenter + label)
-          gh search issues "commenter:algora-pbc created:>${SINCE}" \
+          gh search issues --commenter algora-pbc --created ">${SINCE}" \
             --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
             > out/algora.json
 
           # 3. Opire bounties (label)
-          gh search issues "label:opire created:>${SINCE}" \
+          gh search issues --label opire --created ">${SINCE}" \
             --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
             > out/opire.json
 
