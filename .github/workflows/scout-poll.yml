@@ -39,7 +39,7 @@ name: scout-poll
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 15 minutes
+    - cron: "7,22,37,52 * * * *"   # every 15 min, offset off the congested :00/:15/:30/:45 marks (GitHub drops/delays top-of-hour schedules)
   workflow_dispatch: {}      # manual run for testing
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out repo (for seen-urls.json dedupe list)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Search for new bounty issues (last 5 days)
         run: |
@@ -69,17 +69,17 @@ jobs:
 
           # 1. "bounty" in the title — the loop's main source (noisy; shallow pass only)
           gh search issues "bounty in:title created:>${SINCE}" \
-            --limit 100 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
+            --state open --limit 100 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
             > out/title-search.json
 
           # 2. Algora bounties (commenter + label)
           gh search issues --commenter algora-pbc --created ">${SINCE}" \
-            --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
+            --state open --limit 50 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
             > out/algora.json
 
           # 3. Opire bounties (label)
           gh search issues --label opire --created ">${SINCE}" \
-            --limit 50 --json number,title,url,repository,createdAt,body,labels,state \
+            --state open --limit 50 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
             > out/opire.json
 
           echo "raw counts:"
@@ -150,7 +150,7 @@ jobs:
           echo "new candidates after dedupe: $(jq 'length' out/triage-candidates.json)"
 
       - name: Upload candidates as artifact (7-day retention)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: scout-poll-${{ github.run_id }}
           path: out/
