@@ -69,9 +69,26 @@ jobs:
           mkdir -p out
 
           # 1. "bounty" in the title — the loop's main source (noisy; shallow pass only)
-          gh search issues "bounty in:title created:>${SINCE}" \
-            --state open --limit 100 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
+          # Split the 5-day window into ten 12-hour slices, each capped at 100,
+          # then merge + dedupe: a single 5-day query silently drops everything
+          # past the newest 100. If any one slice still hits 100, flag it so the
+          # self-review warning stays honest.
+          TITLE_CAPPED=0
+          for OFFSET in $(seq 0 9); do
+            START=$(date -u -d "5 days ago + $((OFFSET * 12)) hours" +%Y-%m-%dT%H:%M:%SZ)
+            END=$(date -u -d "5 days ago + $(((OFFSET + 1) * 12)) hours" +%Y-%m-%dT%H:%M:%SZ)
+            gh search issues "bounty in:title created:${START}..${END}" \
+              --state open --limit 100 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
+              > "out/title-slice-${OFFSET}.json"
+            if [ "$(jq 'length' "out/title-slice-${OFFSET}.json")" -ge 100 ]; then
+              TITLE_CAPPED=1
+              echo "WARNING: title slice ${START}..${END} hit the 100 cap"
+            fi
+          done
+          jq -s 'add | unique_by(.url) | sort_by(.createdAt) | reverse' out/title-slice-*.json \
             > out/title-search.json
+          rm out/title-slice-*.json
+          echo "$TITLE_CAPPED" > out/title-search-capped.txt
 
           # 2. Algora bounties (commenter + label)
           gh search issues --commenter algora-pbc --created ">${SINCE}" \
@@ -174,7 +191,7 @@ jobs:
           # Improvement notes (warnings, not failures): a capped or empty
           # source means coverage may be missing fresh bounties.
           NOTES=""
-          [ "$(jq 'length' out/title-search.json)" -ge 100 ] && NOTES="${NOTES}- WARNING: title search hit the 100 cap; oldest results in the 5-day window may be cut off.\n"
+          [ "$(cat out/title-search-capped.txt 2>/dev/null || echo 0)" = "1" ] && NOTES="${NOTES}- WARNING: a 12-hour title-search slice hit the 100 cap; oldest results in that slice may be cut off.\n"
           [ "$(jq 'length' out/algora.json)" -eq 0 ] && NOTES="${NOTES}- NOTE: Algora search returned 0 (normal most polls).\n"
           [ "$(jq 'length' out/opire.json)" -eq 0 ] && NOTES="${NOTES}- NOTE: Opire search returned 0 (normal most polls).\n"
           [ -z "$NOTES" ] && NOTES="- No coverage warnings.\n"
