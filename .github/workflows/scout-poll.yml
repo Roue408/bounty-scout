@@ -145,7 +145,7 @@ jobs:
           if [ -f seen-urls.json ]; then
             # seen-urls.json entries are {url, firstSeen} objects (plain strings
             # from the old format are still understood).
-            jq --slurpfile seen seen-urls.json ' \
+            jq --slurpfile seen seen-urls.json '
               ($seen[0] | map(if type == "object" then .url else . end)) as $seenUrls
               | map(select(.url as $u | ($seenUrls | index($u)) == null))' \
               out/triage-candidates.json > out/triage-new.json
