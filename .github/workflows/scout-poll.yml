@@ -5,7 +5,8 @@
 # GitHub for new bounty issues, applies a SHALLOW pass over the four gates, and writes
 # the candidates to a workflow artifact (JSON + markdown). It never clones repos, never
 # builds anything, never posts, comments, claims, or creates anything anywhere.
-# It is READ-ONLY by design (permissions: contents: read).
+# Its only write is committing seen-urls.json back to this repo after a
+# self-review step validates the poll output (permissions: contents: write).
 #
 # WHY IT ONLY MAKES SENSE ON A PUBLIC REPO
 # GitHub Free gives $12 of included Actions compute/month = 2,000 Linux 2-core minutes
@@ -43,11 +44,11 @@ on:
   workflow_dispatch: {}      # manual run for testing
 
 permissions:
-  contents: read
+  contents: write   # only to commit seen-urls.json dedupe state back to this repo
 
 concurrency:
   group: scout-poll
-  cancel-in-progress: true
+  cancel-in-progress: false   # never cancel mid-commit; queue instead (runs take ~15s)
 
 jobs:
   scout:
@@ -142,12 +143,69 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f seen-urls.json ]; then
-            jq --slurpfile seen seen-urls.json \
-              'map(select(.url as $u | ($seen[0] | index($u)) == null))' \
+            # seen-urls.json entries are {url, firstSeen} objects (plain strings
+            # from the old format are still understood).
+            jq --slurpfile seen seen-urls.json ' \
+              ($seen[0] | map(if type == "object" then .url else . end)) as $seenUrls
+              | map(select(.url as $u | ($seenUrls | index($u)) == null))' \
               out/triage-candidates.json > out/triage-new.json
             mv out/triage-new.json out/triage-candidates.json
           fi
           echo "new candidates after dedupe: $(jq 'length' out/triage-candidates.json)"
+
+      - name: Self-review poll output, then update seen-urls.json
+        run: |
+          set -euo pipefail
+          # Review own work before anything is committed. Any failed check
+          # fails the job and nothing is committed.
+          for f in out/title-search.json out/algora.json out/opire.json out/triage-candidates.json seen-urls.json; do
+            jq -e 'type == "array"' "$f" > /dev/null || { echo "SELF-REVIEW FAIL: $f is not a JSON array"; exit 1; }
+          done
+          jq -e 'all(.[]; (.url | type == "string" and length > 0) and (.verdict | type == "string"))' \
+            out/triage-candidates.json > /dev/null || { echo "SELF-REVIEW FAIL: triage entry missing url/verdict"; exit 1; }
+          TOTAL=$(jq 'length' out/triage-candidates.json)
+          UNIQUE=$(jq '[.[].url] | unique | length' out/triage-candidates.json)
+          [ "$TOTAL" = "$UNIQUE" ] || { echo "SELF-REVIEW FAIL: duplicate URLs in new candidates ($TOTAL total, $UNIQUE unique)"; exit 1; }
+          CAND=$(jq '[.[] | select(.verdict | startswith("CANDIDATE"))] | length' out/triage-candidates.json)
+          SKIP=$(jq '[.[] | select(.verdict | startswith("SKIP"))] | length' out/triage-candidates.json)
+          FAIL=$(jq '[.[] | select(.verdict | startswith("TRIAGE-FAIL"))] | length' out/triage-candidates.json)
+          [ $((CAND + SKIP + FAIL)) -eq "$TOTAL" ] || { echo "SELF-REVIEW FAIL: verdict counts do not sum to total"; exit 1; }
+
+          # Improvement notes (warnings, not failures): a capped or empty
+          # source means coverage may be missing fresh bounties.
+          NOTES=""
+          [ "$(jq 'length' out/title-search.json)" -ge 100 ] && NOTES="${NOTES}- WARNING: title search hit the 100 cap; oldest results in the 5-day window may be cut off.\n"
+          [ "$(jq 'length' out/algora.json)" -eq 0 ] && NOTES="${NOTES}- NOTE: Algora search returned 0 (normal most polls).\n"
+          [ "$(jq 'length' out/opire.json)" -eq 0 ] && NOTES="${NOTES}- NOTE: Opire search returned 0 (normal most polls).\n"
+          [ -z "$NOTES" ] && NOTES="- No coverage warnings.\n"
+
+          # Merge new URLs into seen state, prune entries older than 7 days
+          # (search window is 5 days, so older entries can never match again),
+          # keep it sorted and unique.
+          TODAY=$(date -u +%Y-%m-%d)
+          CUTOFF=$(date -u -d "7 days ago" +%Y-%m-%d)
+          BEFORE=$(jq 'length' seen-urls.json)
+          jq --slurpfile new out/triage-candidates.json --arg today "$TODAY" --arg cutoff "$CUTOFF" '
+            (map(if type == "object" then . else {url: ., firstSeen: $today} end)
+             + ($new[0] | map({url: .url, firstSeen: $today})))
+            | unique_by(.url)
+            | map(select(.firstSeen >= $cutoff))
+            | sort_by(.url)' seen-urls.json > seen-urls.updated.json
+          mv seen-urls.updated.json seen-urls.json
+          AFTER=$(jq 'length' seen-urls.json)
+          jq -e 'all(.[]; (.url | type == "string") and (.firstSeen | type == "string"))' seen-urls.json > /dev/null \
+            || { echo "SELF-REVIEW FAIL: updated seen-urls.json malformed"; exit 1; }
+
+          {
+            echo "## Self-review"
+            echo ""
+            echo "- Checks passed: JSON validity, url/verdict presence, no duplicate URLs, verdict counts sum to total."
+            echo "- New this poll: $TOTAL ($CAND candidate-signal, $SKIP skip, $FAIL failed payout signal)"
+            echo "- seen-urls.json: $BEFORE -> $AFTER entries (pruned older than $CUTOFF)"
+            printf '%b' "$NOTES"
+          } > out/self-review.md
+          cat out/self-review.md >> "$GITHUB_STEP_SUMMARY"
+          cat out/self-review.md
 
       - name: Upload candidates as artifact (7-day retention)
         uses: actions/upload-artifact@v6
@@ -155,3 +213,18 @@ jobs:
           name: scout-poll-${{ github.run_id }}
           path: out/
           retention-days: 7
+
+      - name: Commit updated seen-urls.json (only if changed)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen-urls.json
+          if git diff --cached --quiet; then
+            echo "seen-urls.json unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "scout-poll: record seen candidate URLs (run #${{ github.run_number }})"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "committed seen-urls.json update"
