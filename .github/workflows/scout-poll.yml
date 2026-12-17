@@ -69,25 +69,38 @@ jobs:
           mkdir -p out
 
           # 1. "bounty" in the title — the loop's main source (noisy; shallow pass only)
-          # Split the 5-day window into ten 12-hour slices, each capped at 100,
-          # then merge + dedupe: a single 5-day query silently drops everything
-          # past the newest 100. If any one slice still hits 100, flag it so the
-          # self-review warning stays honest.
+          # Paginate the Search API (100/page, up to its 1,000-result ceiling)
+          # instead of one gh search capped at the newest 100: the 5-day window
+          # holds ~500+ matches, so a single page silently drops the oldest.
+          # (gh search with created: datetime ranges returned the same newest
+          # 100 for every slice — verified run #21 — so use gh api directly.)
           TITLE_CAPPED=0
-          for OFFSET in $(seq 0 9); do
-            START=$(date -u -d "5 days ago + $((OFFSET * 12)) hours" +%Y-%m-%dT%H:%M:%SZ)
-            END=$(date -u -d "5 days ago + $(((OFFSET + 1) * 12)) hours" +%Y-%m-%dT%H:%M:%SZ)
-            gh search issues "bounty in:title created:${START}..${END}" \
-              --state open --limit 100 --sort created --order desc --json number,title,url,repository,createdAt,body,labels,state \
-              > "out/title-slice-${OFFSET}.json"
-            if [ "$(jq 'length' "out/title-slice-${OFFSET}.json")" -ge 100 ]; then
-              TITLE_CAPPED=1
-              echo "WARNING: title slice ${START}..${END} hit the 100 cap"
+          TOTAL=0
+          FETCHED=0
+          for PAGE in $(seq 1 10); do
+            gh api -X GET search/issues \
+              -f q="bounty in:title created:>${SINCE} state:open type:issue" \
+              -f sort=created -f order=desc -F per_page=100 -F page="$PAGE" \
+              > "out/title-page-${PAGE}.json"
+            if [ "$PAGE" -eq 1 ]; then
+              TOTAL=$(jq '.total_count' "out/title-page-${PAGE}.json")
             fi
+            COUNT=$(jq '.items | length' "out/title-page-${PAGE}.json")
+            FETCHED=$((FETCHED + COUNT))
+            if [ "$(jq '.incomplete_results' "out/title-page-${PAGE}.json")" = "true" ]; then
+              TITLE_CAPPED=1
+            fi
+            [ "$COUNT" -lt 100 ] && break
           done
-          jq -s 'add | unique_by(.url) | sort_by(.createdAt) | reverse' out/title-slice-*.json \
+          [ "$FETCHED" -lt "$TOTAL" ] && TITLE_CAPPED=1
+          echo "title search: fetched $FETCHED of $TOTAL total"
+          jq -s '[.[].items[] | {
+              number, title, url: .html_url,
+              repository: {nameWithOwner: (.repository_url | sub("^https://api.github.com/repos/"; ""))},
+              createdAt: .created_at, body, labels: [.labels[]? | {name}], state
+            }] | unique_by(.url) | sort_by(.createdAt) | reverse' out/title-page-*.json \
             > out/title-search.json
-          rm out/title-slice-*.json
+          rm out/title-page-*.json
           echo "$TITLE_CAPPED" > out/title-search-capped.txt
 
           # 2. Algora bounties (commenter + label)
@@ -191,7 +204,7 @@ jobs:
           # Improvement notes (warnings, not failures): a capped or empty
           # source means coverage may be missing fresh bounties.
           NOTES=""
-          [ "$(cat out/title-search-capped.txt 2>/dev/null || echo 0)" = "1" ] && NOTES="${NOTES}- WARNING: a 12-hour title-search slice hit the 100 cap; oldest results in that slice may be cut off.\n"
+          [ "$(cat out/title-search-capped.txt 2>/dev/null || echo 0)" = "1" ] && NOTES="${NOTES}- WARNING: title search hit the Search API ceiling or returned incomplete results; oldest results in the 5-day window may be cut off.\n"
           [ "$(jq 'length' out/algora.json)" -eq 0 ] && NOTES="${NOTES}- NOTE: Algora search returned 0 (normal most polls).\n"
           [ "$(jq 'length' out/opire.json)" -eq 0 ] && NOTES="${NOTES}- NOTE: Opire search returned 0 (normal most polls).\n"
           [ -z "$NOTES" ] && NOTES="- No coverage warnings.\n"
