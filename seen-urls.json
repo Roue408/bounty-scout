@@ -544,6 +544,10 @@
     "firstSeen": "2026-12-20"
   },
   {
+    "url": "https://github.com/MinervaQuantum/minerva/issues/132",
+    "firstSeen": "2026-12-20"
+  },
+  {
     "url": "https://github.com/MinervaQuantum/minerva/issues/50",
     "firstSeen": "2026-12-17"
   },
@@ -774,6 +778,10 @@
   {
     "url": "https://github.com/PrediX-Protocol/predix-contracts/issues/8",
     "firstSeen": "2026-12-17"
+  },
+  {
+    "url": "https://github.com/RSPSApp/tsps/issues/8804",
+    "firstSeen": "2026-12-20"
   },
   {
     "url": "https://github.com/RWA-ToolKit/stellar-rwa-contracts/issues/848",
@@ -3525,6 +3533,10 @@
   },
   {
     "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1480",
+    "firstSeen": "2026-12-20"
+  },
+  {
+    "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1481",
     "firstSeen": "2026-12-20"
   },
   {
