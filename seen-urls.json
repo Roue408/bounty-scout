@@ -272,6 +272,10 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/Arrow-air/website/issues/302",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/AugurProject/statoblast/issues/2147",
     "firstSeen": "2026-12-23"
   },
@@ -508,11 +512,31 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/Bx1-dev/bounty-board/issues/169",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Bx1-dev/bounty-board/issues/170",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Bx1-dev/bounty-board/issues/171",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Bx1-dev/bounty-board/issues/172",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/CapSoftware/Cap/issues/6423",
     "firstSeen": "2026-12-25"
   },
   {
     "url": "https://github.com/CapSoftware/Cap/issues/6502",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/CapSoftware/Cap/issues/6504",
     "firstSeen": "2026-12-27"
   },
   {
@@ -893,6 +917,14 @@
   },
   {
     "url": "https://github.com/MinervaQuantum/minerva/issues/173",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/MinervaQuantum/minerva/issues/174",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/MinervaQuantum/minerva/issues/175",
     "firstSeen": "2026-12-27"
   },
   {
@@ -1489,6 +1521,10 @@
   },
   {
     "url": "https://github.com/Rohank143/BountyScout/issues/237",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Rohank143/BountyScout/issues/238",
     "firstSeen": "2026-12-27"
   },
   {
@@ -2172,6 +2208,22 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/Solizardking/Crust/issues/855",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Solizardking/Crust/issues/882",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Solizardking/Crust/issues/883",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/Solizardking/Crust/issues/884",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/Solizardking/crust-svm/issues/3",
     "firstSeen": "2026-12-24"
   },
@@ -2378,6 +2430,10 @@
   {
     "url": "https://github.com/Tarsnap/libcperciva/issues/596",
     "firstSeen": "2026-12-25"
+  },
+  {
+    "url": "https://github.com/Tarsnap/libcperciva/issues/598",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/Tarsnap/scrypt/issues/453",
@@ -2730,6 +2786,10 @@
   {
     "url": "https://github.com/VlcekM/MeitouClient/issues/3920",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/VlcekM/MeitouClient/issues/4032",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/Willow7737/omnia-protocol/issues/499",
@@ -3840,6 +3900,66 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3125",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3127",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3128",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3130",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3131",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3134",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3135",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3138",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3142",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3145",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3151",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3154",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3157",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3158",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/bendlang/bend/issues/2439",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/blinkerbit/aird/issues/193",
     "firstSeen": "2026-12-23"
   },
@@ -3850,6 +3970,10 @@
   {
     "url": "https://github.com/bondprobe/bondprobe/issues/72",
     "firstSeen": "2026-12-24"
+  },
+  {
+    "url": "https://github.com/browser-use/browser-use/issues/6854",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/browserbase/stagehand/issues/3774",
@@ -4184,6 +4308,10 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1897",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/digitopia376-sketch/bounty-board/issues/115",
     "firstSeen": "2026-12-24"
   },
@@ -4282,6 +4410,10 @@
   {
     "url": "https://github.com/documenso/documenso/issues/3727",
     "firstSeen": "2026-12-25"
+  },
+  {
+    "url": "https://github.com/documenso/documenso/issues/3729",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/dovidmoishe/oren-finance/issues/361",
@@ -4452,6 +4584,22 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/firecrawl/firecrawl/issues/6730",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/firecrawl/firecrawl/issues/6731",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/firecrawl/firecrawl/issues/6732",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/firecrawl/firecrawl/issues/6733",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/freedom-winds/BountyScout/issues/1514",
     "firstSeen": "2026-12-20"
   },
@@ -4572,12 +4720,20 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/freedom-winds/BountyScout/issues/1547",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/fulldecent/erc721/issues/330",
     "firstSeen": "2026-12-25"
   },
   {
     "url": "https://github.com/gbdev/awesome-gbdev/issues/288",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/gbdev/awesome-gbdev/issues/292",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/gbdev/pandocs/issues/728",
@@ -4598,6 +4754,10 @@
   {
     "url": "https://github.com/gbdev/rgbds/issues/2295",
     "firstSeen": "2026-12-25"
+  },
+  {
+    "url": "https://github.com/german-national-wallet/de-eudi-wallet-android/issues/47",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/getcoherence/openpartner/issues/446",
@@ -4634,6 +4794,10 @@
   {
     "url": "https://github.com/hanzoai/mcp/issues/133",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/hanzoai/mcp/issues/134",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/hashgraph/guardian/issues/7681",
@@ -4752,6 +4916,10 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/itzebe/blackheart-toolkit/issues/16",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/jackon-jn/gameee/issues/219",
     "firstSeen": "2026-12-25"
   },
@@ -4790,6 +4958,10 @@
   {
     "url": "https://github.com/jiayaoqijia/cryptoskill/issues/90",
     "firstSeen": "2026-12-23"
+  },
+  {
+    "url": "https://github.com/jiayaoqijia/cryptoskill/issues/97",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/jjgroenendijk/opensky/issues/2941",
@@ -4845,6 +5017,26 @@
   },
   {
     "url": "https://github.com/josedab/chronicle/issues/134",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/josedab/chronicle/issues/135",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/josh-p-dev/Fractalpus/issues/2894",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/josh-p-dev/Fractalpus/issues/2898",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/josh-p-dev/Fractalpus/issues/2902",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/josh-p-dev/Fractalpus/issues/2907",
     "firstSeen": "2026-12-27"
   },
   {
@@ -4940,11 +5132,19 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/lastmile-ai/mcp-agent/issues/889",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/laymanzzh/bounty-scout/issues/1",
     "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/laymanzzh/bounty-scout/issues/2",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/3",
     "firstSeen": "2026-12-27"
   },
   {
@@ -5064,12 +5264,20 @@
     "firstSeen": "2026-12-22"
   },
   {
+    "url": "https://github.com/meechro222-coder/Bounty-x-Net/issues/2",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/mem0ai/mem0/issues/8459",
     "firstSeen": "2026-12-26"
   },
   {
     "url": "https://github.com/mem0ai/mem0/issues/8460",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/mem0ai/mem0/issues/8469",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/mikeciav/tower-defense-poc/issues/72",
@@ -5356,8 +5564,24 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/nick-transition/fitapp/issues/330",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/nick-transition/fitapp/issues/331",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/nick-transition/fitapp/issues/332",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/nimbusscale-org/dust-law/issues/105",
     "firstSeen": "2026-12-24"
+  },
+  {
+    "url": "https://github.com/nimbusscale-org/dust-law/issues/135",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/nimbusscale-org/dust-law/issues/48",
@@ -5648,6 +5872,10 @@
     "firstSeen": "2026-12-24"
   },
   {
+    "url": "https://github.com/phoebe-page/truth-follower-tracker/issues/103",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/phoebe-page/truth-follower-tracker/issues/99",
     "firstSeen": "2026-12-23"
   },
@@ -5800,8 +6028,20 @@
     "firstSeen": "2026-12-25"
   },
   {
+    "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1506",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1507",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/remotion-dev/remotion/issues/14926",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/remotion-dev/remotion/issues/14973",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/remtion/payout-skip-index/issues/13",
@@ -5830,6 +6070,10 @@
   {
     "url": "https://github.com/remtion/payout-skip-index/issues/31",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/remtion/payout-skip-index/issues/37",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/ricardodalarme/CryBits/issues/275",
@@ -5906,6 +6150,10 @@
   {
     "url": "https://github.com/superplanehq/superplane/issues/10409",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/superplanehq/superplane/issues/10414",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/susu-secret-space/bounty-scout/issues/1",
@@ -6088,6 +6336,14 @@
     "firstSeen": "2026-12-25"
   },
   {
+    "url": "https://github.com/thervee/memoria/issues/36",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/thervee/memoria/issues/37",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/thervee/memoria/issues/4",
     "firstSeen": "2026-12-23"
   },
@@ -6181,6 +6437,14 @@
   },
   {
     "url": "https://github.com/urllib3/urllib3/issues/5521",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/urllib3/urllib3/issues/5526",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/urllib3/urllib3/issues/5527",
     "firstSeen": "2026-12-27"
   },
   {
@@ -6388,6 +6652,14 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/vivirony955/ShopVerse/issues/70",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/vivirony955/ShopVerse/issues/71",
+    "firstSeen": "2026-12-27"
+  },
+  {
     "url": "https://github.com/vjeux/slean/issues/10",
     "firstSeen": "2026-12-21"
   },
@@ -6562,6 +6834,10 @@
   {
     "url": "https://github.com/zappa/Zappa/issues/1549",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/zerodha/kite-cli/issues/257",
+    "firstSeen": "2026-12-27"
   },
   {
     "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4536",
@@ -6829,6 +7105,30 @@
   },
   {
     "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4604",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4605",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4606",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4607",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4608",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4609",
+    "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4610",
     "firstSeen": "2026-12-27"
   },
   {
