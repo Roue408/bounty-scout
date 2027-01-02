@@ -204,6 +204,10 @@
     "firstSeen": "2026-12-29"
   },
   {
+    "url": "https://github.com/BasedHardware/omi/issues/31939",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/Bastion-Station-13/Bastion-Station/issues/790",
     "firstSeen": "2026-12-29"
   },
@@ -528,6 +532,14 @@
     "firstSeen": "2026-12-31"
   },
   {
+    "url": "https://github.com/CapSoftware/Cap/issues/6789",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/CapSoftware/Cap/issues/6806",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/ChrisLamDev/hermes-core-skills/issues/8",
     "firstSeen": "2026-12-28"
   },
@@ -836,6 +848,18 @@
     "firstSeen": "2027-01-01"
   },
   {
+    "url": "https://github.com/MinervaQuantum/minerva/issues/223",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/MinervaQuantum/minerva/issues/224",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/MinervaQuantum/minerva/issues/225",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/MoltyCel/moltrust-api/issues/1524",
     "firstSeen": "2026-12-29"
   },
@@ -1056,6 +1080,10 @@
     "firstSeen": "2027-01-01"
   },
   {
+    "url": "https://github.com/NoFxAiOS/nofx/issues/1921",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/Onyx-Protocol/onyx-interface/issues/148",
     "firstSeen": "2026-12-26"
   },
@@ -1086,6 +1114,10 @@
   {
     "url": "https://github.com/PongooDev/CoreV2/issues/1273",
     "firstSeen": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/PostHog/posthog/issues/150626",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/RV-vaidya/tippy-test-/issues/1",
@@ -1204,6 +1236,10 @@
     "firstSeen": "2027-01-02"
   },
   {
+    "url": "https://github.com/Rohank143/BountyScout/issues/260",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/Roxonn-FutureTech/Roxonn-Platform/issues/130",
     "firstSeen": "2026-12-30"
   },
@@ -1246,6 +1282,10 @@
   {
     "url": "https://github.com/SlopDotCash/slopdotcash/issues/23180",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/SolanaPerc/perc/issues/4",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/Solizardking/Crust/issues/1084",
@@ -1924,6 +1964,10 @@
     "firstSeen": "2026-12-28"
   },
   {
+    "url": "https://github.com/activepieces/activepieces/issues/18764",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/adambeltz2/1st-Person/issues/174",
     "firstSeen": "2026-12-29"
   },
@@ -1954,6 +1998,10 @@
   {
     "url": "https://github.com/adityasaxena15/bounty-hunter/issues/43",
     "firstSeen": "2027-01-01"
+  },
+  {
+    "url": "https://github.com/adityasaxena15/bounty-hunter/issues/44",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/ag2ai/ag2/issues/3985",
@@ -3216,6 +3264,26 @@
     "firstSeen": "2027-01-01"
   },
   {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3659",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3661",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3663",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3668",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/3670",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/barryrwilson/Rimward/issues/568",
     "firstSeen": "2026-12-30"
   },
@@ -3468,6 +3536,10 @@
     "firstSeen": "2026-12-29"
   },
   {
+    "url": "https://github.com/comet-ml/opik/issues/11024",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/continuon-org/core/issues/578",
     "firstSeen": "2026-12-26"
   },
@@ -3510,6 +3582,10 @@
   {
     "url": "https://github.com/deepikagandla74/ai-campus-placement-agent/issues/3282",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/denoland/deno/issues/37510",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1891",
@@ -3616,6 +3692,10 @@
     "firstSeen": "2027-01-02"
   },
   {
+    "url": "https://github.com/dev-kp-eloper/BountyScout/issues/1918",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/dmdzco/ConfidentialTEE/issues/1",
     "firstSeen": "2026-12-29"
   },
@@ -3654,6 +3734,10 @@
   {
     "url": "https://github.com/e2b-dev/E2B/issues/2337",
     "firstSeen": "2026-12-26"
+  },
+  {
+    "url": "https://github.com/ergoplatform/ergodocs/issues/890",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/exa-labs/exa-mcp-server/issues/517",
@@ -3972,6 +4056,14 @@
     "firstSeen": "2027-01-02"
   },
   {
+    "url": "https://github.com/firecrawl/firecrawl/issues/6936",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/firecrawl/firecrawl/issues/6963",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/frapplive/Frapp/issues/9507",
     "firstSeen": "2027-01-01"
   },
@@ -4084,6 +4176,10 @@
     "firstSeen": "2027-01-02"
   },
   {
+    "url": "https://github.com/freedom-winds/BountyScout/issues/1571",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/friedrich-de/kotonohate/issues/2",
     "firstSeen": "2026-12-30"
   },
@@ -4184,6 +4280,10 @@
     "firstSeen": "2026-12-30"
   },
   {
+    "url": "https://github.com/grafana/grafana/issues/141468",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/gulpjs/gulp/issues/2853",
     "firstSeen": "2026-12-28"
   },
@@ -4202,6 +4302,30 @@
   {
     "url": "https://github.com/gundarev/BountyScout/issues/10",
     "firstSeen": "2026-12-29"
+  },
+  {
+    "url": "https://github.com/gundarev/BountyScout/issues/101",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/gundarev/BountyScout/issues/102",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/gundarev/BountyScout/issues/103",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/gundarev/BountyScout/issues/104",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/gundarev/BountyScout/issues/105",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/gundarev/BountyScout/issues/106",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/gundarev/BountyScout/issues/11",
@@ -4645,6 +4769,10 @@
   },
   {
     "url": "https://github.com/itzebe/blackheart/issues/615",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/itzebe/blackheart/issues/623",
     "firstSeen": "2027-01-02"
   },
   {
@@ -5516,6 +5644,10 @@
     "firstSeen": "2026-12-31"
   },
   {
+    "url": "https://github.com/odiseo159-beep/mergit/issues/50",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/omacom/omarchy-plugin-marketplace/issues/20448",
     "firstSeen": "2027-01-01"
   },
@@ -5712,6 +5844,10 @@
     "firstSeen": "2026-12-27"
   },
   {
+    "url": "https://github.com/plausible/analytics/issues/7085",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/pmndrs/react-three-fiber/issues/4115",
     "firstSeen": "2026-12-31"
   },
@@ -5734,6 +5870,10 @@
   {
     "url": "https://github.com/qdrant/qdrant-js/issues/195",
     "firstSeen": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/ragecaster/rex/issues/4",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/razzant/ouroboros/issues/6538",
@@ -5816,6 +5956,10 @@
     "firstSeen": "2026-12-28"
   },
   {
+    "url": "https://github.com/remotion-dev/remotion/issues/15156",
+    "firstSeen": "2027-01-02"
+  },
+  {
     "url": "https://github.com/remtion/payout-skip-index/issues/102",
     "firstSeen": "2027-01-01"
   },
@@ -5850,6 +5994,10 @@
   {
     "url": "https://github.com/remtion/payout-skip-index/issues/97",
     "firstSeen": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/resend/resend-examples/issues/334",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/rollup/rollup/issues/6846",
@@ -5894,6 +6042,10 @@
   {
     "url": "https://github.com/sendaifun/solana-agent-kit/issues/683",
     "firstSeen": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/setliststreet/setliststreet/issues/5",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/shin2344234/bounty-teleportation/issues/47",
@@ -6054,6 +6206,10 @@
   {
     "url": "https://github.com/t3ratech/market-pulse/issues/1",
     "firstSeen": "2026-12-28"
+  },
+  {
+    "url": "https://github.com/tailwindlabs/tailwindcss/issues/20935",
+    "firstSeen": "2027-01-02"
   },
   {
     "url": "https://github.com/teamhanko/hanko/issues/3230",
@@ -6273,6 +6429,14 @@
   },
   {
     "url": "https://github.com/vivirony955/ShopVerse/issues/110",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/vivirony955/ShopVerse/issues/111",
+    "firstSeen": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/vivirony955/ShopVerse/issues/112",
     "firstSeen": "2027-01-02"
   },
   {
